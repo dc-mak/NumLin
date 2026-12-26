@@ -21,7 +21,7 @@ let accept chan value =
       "open Numlin.Template"; ";;"; "";
       "open Ops"; "[@@ocaml.warning \"-33\"]"; ";;"; ""
     ];
-    Caml.Format.(fprintf @@ formatter_of_out_channel chan)
+    Stdlib.Format.(fprintf @@ formatter_of_out_channel chan)
 
 (*
  | Automagically printing out correct OCaml type is a bit nuanced

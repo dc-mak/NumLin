@@ -29,7 +29,7 @@ let generate_exn files ~base ~start ~limit =
     List.iter files ~f:(fun { name; dim; make; valid } ->
       let n, k = dim scale in
       let file = IO.filename name ~n ~k in
-      if not @@ Caml.Sys.file_exists file then (
+      if not @@ Stdlib.Sys.file_exists file then (
         let x = make ~scale in
         if not @@ valid x then failwith ("Matrix " ^ file ^ " not valid.");
         IO.output_exn file x;

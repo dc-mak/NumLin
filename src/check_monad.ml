@@ -72,7 +72,7 @@ type tagged =
 
 type state =
   { env : (Ast.var, tagged) List.Assoc.t
-  ; used_vars : (Ast.var, Ast.loc, Ast.comparator_witness) Map.t sexp_opaque
+  ; used_vars : ((Ast.var, Ast.loc, Ast.comparator_witness) Map.t [@sexp.opaque])
   ; fc_vars  : Ast.var list
   ; counter : int
   }
@@ -414,7 +414,7 @@ let%test_module "Test" =
     (* ignore irrelevant location information for these tests *)
     type nonrec tagged = tagged =
       | Not_used of not_used
-      | Used of Ast.loc sexp_opaque
+      | Used of (Ast.loc [@sexp.opaque])
       | Intuition of wf_lin
     [@@deriving sexp_of]
     ;;
@@ -423,7 +423,7 @@ let%test_module "Test" =
       begin match mark_used Ast.dummy six env empty_used with
       | Ok (WFL var_t, env, set) ->
         Stdio.printf !"%{sexp:Ast.lin}\n%{sexp:(Ast.var * tagged) list}\n\
-                       %{sexp:(Ast.var * Ast.loc sexp_opaque) list}\n"
+                       %{sexp:(Ast.var * (Ast.loc [@sexp.opaque])) list}\n"
           var_t env (Map.to_alist set)
       | Error str ->
         Stdio.printf "%s" str
@@ -436,7 +436,7 @@ let%test_module "Test" =
       | Ok (WFL var_t, env, set) ->
         Stdio.printf !"Result: %{sexp:Ast.lin}\n\
                        Env: %{sexp:(Ast.var * tagged) list}\n\
-                       Used: %{sexp:(Ast.var * Ast.loc sexp_opaque) list}\n"
+                       Used: %{sexp:(Ast.var * (Ast.loc [@sexp.opaque])) list}\n"
           var_t env (Map.to_alist set)
       | Error str ->
         Stdio.printf "%s" str

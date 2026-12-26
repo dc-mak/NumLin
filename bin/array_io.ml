@@ -6,14 +6,14 @@ module Make (M : sig val dir : string end)
   end =
 struct
 
-  if Caml.Sys.big_endian || not Caml.Sys.unix then
+  if Stdlib.Sys.big_endian || not Stdlib.Sys.unix then
     begin
       Stdio.eprintf "Need little-endian Unix platform to run benchmark.\n";
-      Caml.exit 1
+      Stdlib.exit 1
     end
   ;;
 
-  if not @@ Caml.Sys.(file_exists M.dir && is_directory M.dir) then
+  if not @@ Stdlib.Sys.(file_exists M.dir && is_directory M.dir) then
     Unix.mkdir M.dir 0o773
   ;;
 

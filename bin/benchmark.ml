@@ -31,7 +31,7 @@ let run_with_params ~analyse ~start ~limit ~tests ~micro_quota ~macro_runs =
     run_with_params ~analyse ~start ~limit ~tests ~micro_quota ~macro_runs
   | Error err ->
     List.iter err ~f:(Stdio.eprintf "%s\n");
-    Caml.exit 1
+    Stdlib.exit 1
 ;;
 
 let alg =
@@ -61,7 +61,7 @@ let alg =
     end : Utils.With_algs)
   | x ->
     Stdio.eprintf "'%s' not a supported implementation" x;
-    Caml.exit 1
+    Stdlib.exit 1
 ;;
 
 let command =

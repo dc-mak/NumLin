@@ -45,7 +45,7 @@ let make_microbench_tests ~n:_ ~k:_ {q; u} (F.W fun_) =
 let macro ~f ?(clean=(fun () -> ())) ~runs {q; u} =
   assert (runs >= 1);
   Array.init runs ~f:(fun _ ->
-    let () = Caml.Gc.full_major () in
+    let () = Stdlib.Gc.full_major () in
     let {Unix.tms_utime=start;_} = Unix.times () in
     let _  = f ~q ~u in
     let {Unix.tms_utime=end_;_} = Unix.times () in
@@ -78,7 +78,7 @@ let make_macro_timing_array ~n:_ ~k:_ ~runs input (F.W fun_) =
 
 let check_dims ~n ~k {q; u} =
   assert (n >= 1 && k >= 1);
-  let (=) = Caml.(=) and shape = Mat.shape in
+  let (=) = Stdlib.(=) and shape = Mat.shape in
   assert (( n, n ) = shape q);
   assert (( n, k ) = shape u);
 ;;
